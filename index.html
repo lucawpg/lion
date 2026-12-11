@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="Private, affectionate, and discreet.">
   <meta name="twitter:image" content="https://lucawpg.github.io/lion/images/og.jpg">
   <link rel="image_src" href="https://lucawpg.github.io/lion/images/og.jpg">
-  <link rel="stylesheet" href="styles.css?v=g14">
+  <link rel="stylesheet" href="styles.css?v=g16">
 </head>
 <body>
   <header class="top">
@@ -32,6 +32,7 @@
     <section class="hero">
       <h1>Entirely yours.</h1>
       <p class="lede">Private, and affectionate.</p>
+      <p class="fine">I only see women.</p>
       <p class="invite"><a href="tel:+14313036602">Text 431-303-6602</a></p>
     </section>
 
@@ -45,7 +46,6 @@
         <div class="gallery-strip">
           <div class="frame is-current"><img src="images/03.jpg?v=31" alt="A formal table" draggable="false"></div>
           <div class="frame"><img src="images/09.jpg?v=16" alt="In a robe" draggable="false"></div>
-          <div class="frame"><img src="images/06.jpg?v=21" alt="At the table" draggable="false"></div>
           <div class="frame"><img src="images/04.jpg?v=25" alt="Closer" draggable="false"></div>
           <div class="frame"><img src="images/08.jpg?v=19" alt="A bare shoulder" draggable="false"></div>
           <div class="frame"><img src="images/07.jpg?v=18" alt="Lying back" draggable="false"></div>
@@ -53,7 +53,7 @@
       </div>
       <div class="gallery-bar">
         <button type="button" class="gallery-prev">Previous</button>
-        <p class="gallery-count" aria-live="polite"><span data-gallery-current>1</span> of 6</p>
+        <p class="gallery-count" aria-live="polite"><span data-gallery-current>1</span> of 5</p>
         <button type="button" class="gallery-next">Next</button>
       </div>
     </section>
@@ -142,7 +142,7 @@
   </main>
 
   <footer>
-    <p>Adults, 18 and over. Discretion is the default.</p>
+    <p>Adults, 18 and over. Discreet.</p>
   </footer>
   <script>
     (function () {
@@ -159,7 +159,7 @@
       var prev = document.querySelector(".gallery-prev");
       var nextBtn = document.querySelector(".gallery-next");
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-      var dwell = 3000;
+      var dwell = 5200;
       var pos = 1;
       var x = 0;
       var timer = 0;
@@ -454,29 +454,6 @@
       }
 
       go(lead, false);
-    })();
-
-    (function () {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      var touch = window.matchMedia("(hover: none), (pointer: coarse), (max-width: 800px)").matches;
-      if (!touch) return;
-      var nodes = Array.prototype.slice.call(document.querySelectorAll(".top, .band, .gallery, .split, .close, footer"));
-      function light(el) { el.classList.add("is-lit"); }
-      if (!("IntersectionObserver" in window)) {
-        nodes.forEach(light);
-        return;
-      }
-      var seen = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          light(entry.target);
-          seen.unobserve(entry.target);
-        });
-      }, { threshold: 0.25, rootMargin: "0px 0px -8% 0px" });
-      nodes.forEach(function (node) {
-        if (node.classList.contains("top")) light(node);
-        else seen.observe(node);
-      });
     })();
   </script>
 </body>
